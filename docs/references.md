@@ -2,10 +2,6 @@
 
 Each path starts at the root of the [extracted Win31 CD](build.md#prepare-the-disc). Line numbers refer to the original files. Follow the section links to return to the analysis.
 
-- [Discoveries](#discoveries)
-- [Architecture](#architecture)
-- [Build guide](#build-guide)
-
 ## Discoveries
 
 | Ref | File on disc | Line | Section |
