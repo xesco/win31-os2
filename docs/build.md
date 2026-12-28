@@ -22,7 +22,7 @@ It restores Joliet names and file timestamps. Verification checks 15,071 files t
 The dump log records one skipped sector. An independent check of the sector error detection codes found one mismatch at sector 100,493. The filesystem ends at sector 100,340, so the mismatch lies outside the file data.
 
 If a previous extraction already exists at the repository root (`win31/win31/BUILD.BAT` and `readme.txt`), the builder uses it first. Skip extraction and run `python3 tools/disc.py verify ../Win31.bin .` instead.
-Keep the disc, its files and all build outputs out of Git. The numbered references in these notes give paths relative to the extracted disc.
+Keep the disc, its files and all build outputs out of Git. The [source references](references.md#build-guide) give paths relative to the extracted disc.
 
 ## Build and run the desktop
 
@@ -76,14 +76,14 @@ Each stage gets a separate copy of the shared library build. The core stages can
 
 | Stage | Build inputs and results |
 | --- | --- |
-| Shared libraries | The LIBW makefile[^disc1] assembles `PROFC.OBJ` and uses KERNEL, USER, GDI, keyboard, and sound definitions for `LIBW.LIB`. It also builds `KERNEL.LIB` and `SHELL.LIB`. |
-| Common dialogs | The SDK makefile[^disc2] links `COMMDLG.DLL`, strips private definitions with MKPUBLIC, and generates `COMMDLG.LIB` with IMPLIB. It binds resources and runs CONVDLL. |
+| Shared libraries | The LIBW makefile<sup>[157](references.md#ref-157)</sup> assembles `PROFC.OBJ` and uses KERNEL, USER, GDI, keyboard, and sound definitions for `LIBW.LIB`. It also builds `KERNEL.LIB` and `SHELL.LIB`. |
+| Common dialogs | The SDK makefile<sup>[158](references.md#ref-158)</sup> links `COMMDLG.DLL`, strips private definitions with MKPUBLIC, and generates `COMMDLG.LIB` with IMPLIB. It binds resources and runs CONVDLL. |
 | Applications | Clock, Notepad, and Calculator use `NMAKE OS2=1` with US resources. Notepad includes the OS/2 About dialog. |
-| KERNEL[^disc3] | XMSMAKE builds `KRNL286.EXE` and `KRNL386.EXE` in separate directories with the retail flags from the core makefile[^disc4]. Both identify themselves as KERNEL. |
-| USER[^disc5] | The retail target generates a linker input file with SED and links `USER.EXE` against `SNOCRTD` and the rebuilt `LIBW`. |
-| GDI[^disc6] | The retail target builds the TrueType engine[^disc7]. The linker uses `T2_WIN`, `SNOCRTD`, `KERNEL`, and `MDLLCEW` for `GDI.EXE`. |
+| KERNEL<sup>[159](references.md#ref-159)</sup> | XMSMAKE builds `KRNL286.EXE` and `KRNL386.EXE` in separate directories with the retail flags from the core makefile<sup>[160](references.md#ref-160)</sup>. Both identify themselves as KERNEL. |
+| USER<sup>[161](references.md#ref-161)</sup> | The retail target generates a linker input file with SED and links `USER.EXE` against `SNOCRTD` and the rebuilt `LIBW`. |
+| GDI<sup>[162](references.md#ref-162)</sup> | The retail target builds the TrueType engine<sup>[163](references.md#ref-163)</sup>. The linker uses `T2_WIN`, `SNOCRTD`, `KERNEL`, and `MDLLCEW` for `GDI.EXE`. |
 
-The C library makefile[^disc8] combines archived runtime libraries.
+The C library makefile<sup>[164](references.md#ref-164)</sup> combines archived runtime libraries.
 It copies `MLIBCEW.LIB` while making `MDLLCEW.LIB` but omits that prerequisite from its dependency list.
 The batch file builds `MLIBCEW.LIB` first to avoid an incomplete library.
 
@@ -97,14 +97,14 @@ The `--desktop` option includes the core targets and a second Calculator build.
 
 | Stage | What it builds |
 | --- | --- |
-| Shell[^disc9] | SHELL.DLL, Program Manager, and File Manager with long filename support. File Manager links against the freshly built COMMDLG.LIB. |
-| Drivers | SYSTEM[^disc10], COMM[^disc11], IBM-compatible keyboard[^disc12], Microsoft mouse[^disc13], and four-plane VGA[^disc14]. |
-| Startup | The VGA startup target[^disc15] joins WIN.CNF, VGALOGO.LGO, and VGALOGO.RLE into WIN.COM. It uses the supplied LIMPAT.OBJ. The DOS extender[^disc16] uses the retail settings. |
-| Sound | The Sonic makefile[^disc17] builds MMSOUND.DRV with `DEBUG=NO`. Its module definition[^disc18] exports SOUND. |
-| DOS application support | WINOLDAP.MOD[^disc19], the Windows swapper[^disc20], the DOS swapper[^disc21], the VGA grabber[^disc22], and three VGA bitmap fonts. |
+| Shell<sup>[165](references.md#ref-165)</sup> | SHELL.DLL, Program Manager, and File Manager with long filename support. File Manager links against the freshly built COMMDLG.LIB. |
+| Drivers | SYSTEM<sup>[166](references.md#ref-166)</sup>, COMM<sup>[167](references.md#ref-167)</sup>, IBM-compatible keyboard<sup>[168](references.md#ref-168)</sup>, Microsoft mouse<sup>[169](references.md#ref-169)</sup>, and four-plane VGA<sup>[170](references.md#ref-170)</sup>. |
+| Startup | The VGA startup target<sup>[171](references.md#ref-171)</sup> joins WIN.CNF, VGALOGO.LGO, and VGALOGO.RLE into WIN.COM. It uses the supplied LIMPAT.OBJ. The DOS extender<sup>[172](references.md#ref-172)</sup> uses the retail settings. |
+| Sound | The Sonic makefile<sup>[173](references.md#ref-173)</sup> builds MMSOUND.DRV with `DEBUG=NO`. Its module definition<sup>[174](references.md#ref-174)</sup> exports SOUND. |
+| DOS application support | WINOLDAP.MOD<sup>[175](references.md#ref-175)</sup>, the Windows swapper<sup>[176](references.md#ref-176)</sup>, the DOS swapper<sup>[177](references.md#ref-177)</sup>, the VGA grabber<sup>[178](references.md#ref-178)</sup>, and three VGA bitmap fonts. |
 
 The [launcher](../tools/run_desktop.py) prepares a fresh C drive. It uses a minimal [SYSTEM.INI](../tools/desktop/SYSTEM.INI)
-based on the setup template[^disc23]. The empty network driver entry disables the lookup for NETWORK.DRV.
+based on the setup template<sup>[179](references.md#ref-179)</sup>. The empty network driver entry disables the lookup for NETWORK.DRV.
 The launcher starts `WIN /S /B` for standard mode with boot logging. Reversing the switches left Program Manager trying to open a file named `/s` during testing.
 
 [BOOTTEST.C](../tools/desktop/BOOTTEST.C) is a new Win16 helper built with the archived compiler.
@@ -114,12 +114,12 @@ The host checks the boot log, the guest success marker, the screenshot, and the 
 
 ## Two Calculator builds
 
-The original makefile[^disc24] uses `-FPc`.
-The linker file[^disc25] selects `MLIBCEW.LIB`, which pulls in `MLIBFPW.LIB`.
-The resulting `CALC.EXE` imports `WIN87EM` ordinal 1. The CD includes the import library[^disc26], but no runtime DLL was found.
+The original makefile<sup>[180](references.md#ref-180)</sup> uses `-FPc`.
+The linker file<sup>[181](references.md#ref-181)</sup> selects `MLIBCEW.LIB`, which pulls in `MLIBFPW.LIB`.
+The resulting `CALC.EXE` imports `WIN87EM` ordinal 1. The CD includes the import library<sup>[182](references.md#ref-182)</sup>, but no runtime DLL was found.
 
 The `altcalc` stage edits only temporary copies of those two build files. It uses `-FPa` and
-`MLIBCAW.LIB`[^disc27] to link the archived `MLIBFAW.LIB` math routines directly.
+`MLIBCAW.LIB`<sup>[183](references.md#ref-183)</sup> to link the archived `MLIBFAW.LIB` math routines directly.
 Both builds use the same C sources and `OS2=1`. The stage writes the new executable, map, and symbols under `desktop/`.
 The launcher copies only this executable to `C:\WINDOWS\CALC.EXE`. See `ALTLIB.LOG` and `ALTCALC.LOG` for the build logs.
 
@@ -157,34 +157,5 @@ Start with `dosbox-<stage>.log` for emulator failures. For tool errors, check th
 
 ## Scope
 
-The wrapper bypasses the synchronization and file migration steps in BUILD.BAT[^disc28].
+The wrapper bypasses the synchronization and file migration steps in BUILD.BAT<sup>[184](references.md#ref-184)</sup>.
 It provides a minimal DOS-hosted desktop. It does not produce installation media or test OS/2 integration, enhanced mode, networking, or sound output.
-
-[^disc1]: `win31/win31/core/libw/MAKEFILE`
-[^disc2]: `win31/win31/sdk/commdlg/MAKEFILE`
-[^disc3]: `win31/win31/core/kernel/MAKEFILE`
-[^disc4]: `win31/win31/core/MAKEFILE`
-[^disc5]: `win31/win31/core/user/MAKEFILE`
-[^disc6]: `win31/win31/core/gdi/MAKEFILE`
-[^disc7]: `win31/win31/core/gdi/truetype/MAKEFILE`
-[^disc8]: `win31/win31/core/libw/clib/MAKEFILE`
-[^disc9]: `win31/win31/core/shell/MAKEFILE`
-[^disc10]: `win31/win31/core/system/SYSTEM`
-[^disc11]: `win31/win31/drivers/comm/MAKEFILE`
-[^disc12]: `win31/win31/drivers/keyboard/MAKEFILE`
-[^disc13]: `win31/win31/drivers/mouse/msmouse/MOUSE1`
-[^disc14]: `win31/win31/drivers/display/4plane/vga/MAKEFILE`
-[^disc15]: `win31/win31/core/winoldap/setup/MAKEFILE`
-[^disc16]: `win31/win31/core/dosx/MAKEFILE`
-[^disc17]: `win31/sonic/mmsound/MAKEFILE`
-[^disc18]: `win31/sonic/mmsound/MMSOUND.DEF`
-[^disc19]: `win31/win31/core/winoldap/woa286rm/WINNEWAP`
-[^disc20]: `win31/win31/core/winoldap/swapper/WINOLDAP`
-[^disc21]: `win31/win31/core/winoldap/swapper/MAKEFILE`
-[^disc22]: `win31/win31/core/winoldap/grabbers/vga/vgacolor/MAKEFILE`
-[^disc23]: `win31/win31/apps/setup/SYSTEM.SRC`
-[^disc24]: `win31/win31/apps/calc/MAKEFILE:12`
-[^disc25]: `win31/win31/apps/calc/SCICALC.LNK`
-[^disc26]: `win31/win31/dev/lib/WIN87EM.LIB`
-[^disc27]: `win31/win31/core/libw/clib/MAKEFILE:39`
-[^disc28]: `win31/win31/BUILD.BAT`
