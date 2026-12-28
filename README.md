@@ -1,14 +1,18 @@
 # Windows 3.1 for OS/2
 
-## People, jokes, and Easter eggs
+This project explores the Windows 3.1 source code for IBM OS/2 v2.x. We used the compilers and makefiles on the Win31 CD to rebuild a working VGA desktop and run it in Windows standard mode under DOSBox Staging.
 
-Open Program Manager’s About dialog three times with the right gesture and **240 credits** scroll past a presenter in a yellow jacket. The Windows 3.1 for IBM OS/2 v2.x CD also holds a sundae calculator, a kernel routine called the “Box of Doom,” and 5,420 lines of lunch mail.
+The analysis follows clues in code, comments, and internal mail to find out who built Windows, how they worked around bugs, and what they hid in familiar applications. The screenshots show what we could reproduce, from the hidden credits to Notepad’s diary feature.
 
 [Build and test the desktop](docs/build.md) · [Explore the architecture and OS/2 changes](docs/architecture.md)
 
-This repository contains independent analysis, screenshots from a local rebuild, and tools for working with your own copy of the CD. The original source, compilers, disc image, and rebuilt binaries stay local. Numbered notes give paths and line numbers relative to the disc root.
+The build tools require your own copy of the CD. This repository excludes the original source, compilers, disc image, and rebuilt binaries.
 
-We reproduced the credits, Notepad’s log entry, and Calculator’s repeated equals and author credit in Windows standard mode under DOSBox Staging. The other discoveries come from reading the files. Some comments contain the developers’ original profanity.
+## People, jokes, and Easter eggs
+
+Open Program Manager’s About dialog three times with the right gesture and **240 credits** scroll past a presenter in a yellow jacket. Elsewhere on the CD we found a sundae calculator, a kernel routine called the “Box of Doom,” and 5,420 lines of lunch mail.
+
+Numbered notes give paths and line numbers relative to the disc root. Some comments contain the developers’ original profanity.
 
 [Hidden credits](#the-windows-team-hid-its-credits-in-the-about-dialog) · [Desktop experiments](#two-experiments-on-the-rebuilt-desktop) · [People](#people-in-the-code) · [Games](#two-hidden-game-controls) · [Ice cream](#the-tutorial-has-a-sundae-calculator) · [Lunch mail](#microsoft-lunch-30) · [WinHelp](#winhelp-in-the-developers-own-words) · [DOS and the kernel](#a-trip-through-the-dos-extender) · [Applications](#what-the-applications-were-thinking) · [Build room](#in-the-build-room)
 
