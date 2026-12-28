@@ -7,12 +7,17 @@ The tested host was Apple Silicon macOS with Python 3.13.7 and DOSBox Staging 0.
 ## Prepare the disc
 
 Download `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/).
-If your folder contains `Win31.bin` and `source/tools/`, skip to [Run from the disc folder](#run-from-the-disc-folder).
-
-For a standard checkout, save `Win31.bin` next to `README.md`. Run the following command from the folder containing `tools/` and `out/`.
+Run every command in this guide from the folder containing `Win31.bin`. If you haven't cloned the repository yet, clone it there as `source/`.
 
 ```sh
-python3 tools/disc.py extract Win31.bin out/disc
+git clone https://github.com/xesco/win31-os2.git source
+```
+
+You should now see `Win31.bin` and `source/` side by side. If your checkout has a different name, replace `source/` in each path with that name.
+Extract the disc once into `source/out/disc/`.
+
+```sh
+python3 source/tools/disc.py extract Win31.bin source/out/disc
 ```
 
 The [extractor](../tools/disc.py) checks the SHA-256 of the specific MODE1/2352 dump before writing to a new directory.
@@ -20,46 +25,31 @@ It restores Joliet names and file timestamps and verifies 15,071 files totaling 
 If the output directory already exists, the same command verifies its contents without overwriting files.
 The dump log records one skipped sector. An independent check of the sector error detection codes found one mismatch at sector 100,493. The filesystem ends at sector 100,340, so the mismatch lies outside the file data.
 
-If a previous extraction already exists at the repository root (`win31/win31/BUILD.BAT` and `readme.txt`), the builder uses it first. Skip extraction and run `python3 tools/disc.py verify Win31.bin .` instead.
+If you already have `source/win31/win31/BUILD.BAT` and `source/readme.txt`, the builder uses that extraction first. You can skip extraction and run `python3 source/tools/disc.py verify Win31.bin source` instead.
 Keep the disc, its files and all build outputs out of Git. The [source references](references.md#build-guide) give paths relative to the extracted disc.
 
 ## Build and run the desktop
 
-After [preparing the disc](#prepare-the-disc), build and launch Windows. The build runs the historical compilers in temporary DOS drives.
+After [preparing the disc](#prepare-the-disc), run both commands from the folder containing `Win31.bin` and `source/`.
 
 ```sh
-python3 tools/build_apps.py --desktop
-python3 tools/run_desktop.py
-```
-
-To launch again, run just `python3 tools/run_desktop.py`. Each successful build with `--desktop` replaces
-`out/desktop`. If compilation fails, the launcher still uses the last successful build.
-To run a different build, pass its directory to `run_desktop.py`.
-
-Program Manager starts with File Manager, Notepad, Clock, and Calculator. To quit, choose **File > Exit Windows** in Program Manager.
-Each launch creates a new guest drive under `out/run-*/drive`. Files you save stay there. Later launches start fresh.
-
-The launcher uses `desktop/CALC.EXE`, built with the alternate math library on the CD.
-The [historical build](#two-calculator-builds) stays at the root of the output directory and still needs `WIN87EM.DLL`.
-
-## Run from the disc folder
-
-If `Win31.bin` and the checkout named `source/` are side by side, run these commands from the folder containing both.
-This keeps the extracted files and the build together under `source/out/`.
-
-```sh
-python3 source/tools/disc.py extract Win31.bin source/out/disc
 python3 source/tools/build_apps.py --desktop
 python3 source/tools/run_desktop.py
 ```
 
-For later launches, repeat only the last command. To test without opening a window, run `python3 source/tools/run_desktop.py --test`.
-If your checkout has a different name, replace `source/` in each path with that name.
+To launch again, run just `python3 source/tools/run_desktop.py`. Each successful build with `--desktop` replaces
+`source/out/desktop`. If compilation fails, the launcher still uses the last successful build.
+
+Program Manager starts with File Manager, Notepad, Clock, and Calculator. To quit, choose **File > Exit Windows** in Program Manager.
+Each launch creates a new guest drive under `source/out/run-*/drive`. Files you save stay there. Later launches start fresh.
+
+The launcher uses `source/out/desktop/desktop/CALC.EXE`, built with the alternate math library on the CD.
+The [historical build](#two-calculator-builds) at `source/out/desktop/CALC.EXE` still needs `WIN87EM.DLL`.
 
 ## Test without opening a window
 
 ```sh
-python3 tools/run_desktop.py --test
+python3 source/tools/run_desktop.py --test
 ```
 
 The test checks imports against both kernels, boots standard mode, verifies five visible windows and seven Calculator results, and returns to DOS.
@@ -70,13 +60,13 @@ The guest drive contains `DESKTOP.BMP`, `CALC.TXT`, and `WINDOWS/BOOTLOG.TXT`.
 Check the desktop files against the reference hashes and verify their imports.
 
 ```sh
-sed 's|  |  out/desktop/|' tools/apps.sha256 tools/core.sha256 tools/desktop.sha256 | shasum -a 256 -c -
-python3 tools/check_imports.py --desktop out/desktop
+sed 's|  |  source/out/desktop/|' source/tools/apps.sha256 source/tools/core.sha256 source/tools/desktop.sha256 | shasum -a 256 -c -
+python3 source/tools/check_imports.py --desktop source/out/desktop
 ```
 
-For a smaller build, `python3 tools/build_apps.py --core` produces the application and core sets in `out/core`.
-Use `python3 tools/check_imports.py out/core` to check those modules.
-With no options, `build_apps.py` builds the common dialogs, supporting libraries, Clock, Notepad, and Calculator in `out/apps`.
+For a smaller build, `python3 source/tools/build_apps.py --core` produces the application and core sets in `source/out/core`.
+Use `python3 source/tools/check_imports.py source/out/core` to check those modules.
+With no options, `python3 source/tools/build_apps.py` builds the common dialogs, supporting libraries, Clock, Notepad, and Calculator in `source/out/apps`.
 
 ## Build order
 
@@ -130,7 +120,7 @@ The resulting `CALC.EXE` imports `WIN87EM` ordinal 1. The CD includes the import
 
 The `altcalc` stage edits only temporary copies of those two build files. It uses `-FPa` and
 `MLIBCAW.LIB`<sup>[183](references.md#ref-183)</sup> to link the archived `MLIBFAW.LIB` math routines directly.
-Both builds use the same C sources and `OS2=1`. The stage writes the new executable, map, and symbols under `desktop/`.
+Both builds use the same C sources and `OS2=1`. The stage writes the new executable, map, and symbols under `source/out/desktop/desktop/`.
 The launcher copies only this executable to `C:\WINDOWS\CALC.EXE`. See `ALTLIB.LOG` and `ALTCALC.LOG` for the build logs.
 
 With `--test`, the helper sends button commands to the Calculator window and records its display in `C:\CALC.TXT`.
@@ -148,7 +138,7 @@ After normalizing the NE checksum, module order, and relocation records, the old
 The [import checker](../tools/check_imports.py) reads NE segment relocations and looks up each imported ordinal in the target module's export table.
 It counts each caller, module, and ordinal combination once. It checks both kernel variants separately.
 The core check uses the historical Calculator and resolves 726 imports with each kernel. It lists external modules separately.
-The desktop check uses `desktop/CALC.EXE`, includes `BOOTTEST.EXE`, and resolves 1,521 imports with each kernel.
+The desktop check uses the alternate Calculator, includes `BOOTTEST.EXE`, and resolves 1,521 imports with each kernel.
 It rejects every unresolved static import. The DOS startup binaries are outside the count.
 It cannot verify dynamic lookups, calling conventions, or runtime behavior.
 
