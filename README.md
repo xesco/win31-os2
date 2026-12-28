@@ -225,9 +225,11 @@ The Setup test program[^disc125] sets its installation path to `C:\goober`. Its 
 
 ## Further reading
 
-[Build and test the desktop](docs/build.md) · [Explore the architecture and OS/2 changes](docs/architecture.md)
+- [Build and test the desktop](docs/build.md)
+- [Explore the architecture and OS/2 changes](docs/architecture.md)
+- [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/) — the build tools use `Win31.bin`.
 
-The build tools use `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/). This repository excludes the original source, compilers, disc image, and rebuilt binaries.
+This repository excludes the original source, compilers, disc image, and rebuilt binaries.
 
 [^disc1]: `win31/win31/core/shell/library/MAKEFILE:40`
 [^disc2]: `win31/win31/core/shell/progman/PMCOMMAN.C:652`
