@@ -4,20 +4,34 @@ This project explores the Windows 3.1 source code for IBM OS/2 v2.x. We used the
 
 The analysis follows clues in code, comments, and internal mail to find out who built Windows, how they worked around bugs, and what they hid in familiar applications. The screenshots show what we could reproduce, from the hidden credits to Notepad’s diary feature.
 
+## Index
+
+- [People, jokes, and Easter eggs](#people-jokes-and-easter-eggs)
+- [The Windows team hid its credits in the About dialog](#the-windows-team-hid-its-credits-in-the-about-dialog)
+- [Two experiments on the rebuilt desktop](#two-experiments-on-the-rebuilt-desktop)
+  - [Calculator remembers the last operation](#calculator-remembers-the-last-operation)
+  - [Notepad keeps a diary](#notepad-keeps-a-diary)
+- [People in the code](#people-in-the-code)
+- [Two hidden game controls](#two-hidden-game-controls)
+- [The tutorial has a sundae calculator](#the-tutorial-has-a-sundae-calculator)
+  - [How much is a scoop of maple yogurt?](#how-much-is-a-scoop-of-maple-yogurt)
+  - [A private menu for the people testing the lessons](#a-private-menu-for-the-people-testing-the-lessons)
+- [Microsoft Lunch 3.0](#microsoft-lunch-30)
+- [WinHelp in the developers’ own words](#winhelp-in-the-developers-own-words)
+- [A trip through the DOS extender](#a-trip-through-the-dos-extender)
+  - [The Box of Doom and other serious business](#the-box-of-doom-and-other-serious-business)
+- [What the applications were thinking](#what-the-applications-were-thinking)
+  - [The printer is probably fine](#the-printer-is-probably-fine)
+  - [Everyday decisions](#everyday-decisions)
+  - [In the window manager, debugger, and drivers](#in-the-window-manager-debugger-and-drivers)
+- [In the build room](#in-the-build-room)
+- [Further documentation](#further-documentation)
+
 ## People, jokes, and Easter eggs
 
 Open Program Manager’s About dialog three times with the right gesture and **240 credits** scroll past a presenter in a yellow jacket. Elsewhere on the CD we found a sundae calculator, a kernel routine called the “Box of Doom,” and 5,420 lines of lunch mail.
 
 Numbered notes give paths and line numbers relative to the disc root. Some comments contain the developers’ original profanity.
-
-### Explore the discoveries
-
-| On the desktop | Behind the scenes | Technical notes |
-| --- | --- | --- |
-| [Hidden credits](#the-windows-team-hid-its-credits-in-the-about-dialog) | [People in the code](#people-in-the-code) | [DOS and the kernel](#a-trip-through-the-dos-extender) |
-| [Calculator and Notepad](#two-experiments-on-the-rebuilt-desktop) | [Microsoft Lunch 3.0](#microsoft-lunch-30) | [The Box of Doom](#the-box-of-doom-and-other-serious-business) |
-| [Game shortcuts](#two-hidden-game-controls) | [WinHelp stories](#winhelp-in-the-developers-own-words) | [Application quirks](#what-the-applications-were-thinking) |
-| [Sundae calculator](#the-tutorial-has-a-sundae-calculator) | [In the build room](#in-the-build-room) | [Further documentation](#further-documentation) |
 
 ## The Windows team hid its credits in the About dialog
 
