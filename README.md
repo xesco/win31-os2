@@ -6,34 +6,34 @@ The analysis follows clues in code, comments, and internal mail to find out who 
 
 ## Index
 
-- [People, jokes, and Easter eggs](#people-jokes-and-easter-eggs)
-- [The Windows team hid its credits in the About dialog](#the-windows-team-hid-its-credits-in-the-about-dialog)
-- [Two experiments on the rebuilt desktop](#two-experiments-on-the-rebuilt-desktop)
-  - [Calculator remembers the last operation](#calculator-remembers-the-last-operation)
-  - [Notepad keeps a diary](#notepad-keeps-a-diary)
-- [People in the code](#people-in-the-code)
-- [Two hidden game controls](#two-hidden-game-controls)
-- [The tutorial has a sundae calculator](#the-tutorial-has-a-sundae-calculator)
-  - [How much is a scoop of maple yogurt?](#how-much-is-a-scoop-of-maple-yogurt)
-  - [A private menu for the people testing the lessons](#a-private-menu-for-the-people-testing-the-lessons)
+- [Discoveries](#discoveries)
+- [Hidden credits](#hidden-credits)
+- [Desktop experiments](#desktop-experiments)
+  - [Calculator on repeat](#calculator-on-repeat)
+  - [Notepad’s diary](#notepads-diary)
+- [Who built Windows?](#who-built-windows)
+- [Game secrets](#game-secrets)
+- [The sundae tutorial](#the-sundae-tutorial)
+  - [Maple yogurt math](#maple-yogurt-math)
+  - [The testers’ menu](#the-testers-menu)
 - [Microsoft Lunch 3.0](#microsoft-lunch-30)
-- [WinHelp in the developers’ own words](#winhelp-in-the-developers-own-words)
-- [A trip through the DOS extender](#a-trip-through-the-dos-extender)
-  - [The Box of Doom and other serious business](#the-box-of-doom-and-other-serious-business)
-- [What the applications were thinking](#what-the-applications-were-thinking)
-  - [The printer is probably fine](#the-printer-is-probably-fine)
-  - [Everyday decisions](#everyday-decisions)
-  - [In the window manager, debugger, and drivers](#in-the-window-manager-debugger-and-drivers)
-- [In the build room](#in-the-build-room)
-- [Further documentation](#further-documentation)
+- [WinHelp banter](#winhelp-banter)
+- [DOS and the kernel](#dos-and-the-kernel)
+  - [The Box of Doom](#the-box-of-doom)
+- [Windows quirks](#windows-quirks)
+  - [Printing on faith](#printing-on-faith)
+  - [App oddities](#app-oddities)
+  - [Drivers and debugging](#drivers-and-debugging)
+- [Build stories](#build-stories)
+- [Further reading](#further-reading)
 
-## People, jokes, and Easter eggs
+## Discoveries
 
 Open Program Manager’s About dialog three times with the right gesture and **240 credits** scroll past a presenter in a yellow jacket. Elsewhere on the CD we found a sundae calculator, a kernel routine called the “Box of Doom,” and 5,420 lines of lunch mail.
 
 Numbered notes give paths and line numbers relative to the disc root. Some comments contain the developers’ original profanity.
 
-## The Windows team hid its credits in the About dialog
+## Hidden credits
 
 The shell makefile[^disc1] enables a feature called `WATSON`.
 You can try it on the [rebuilt desktop](docs/build.md#build-and-run-the-desktop).
@@ -61,9 +61,9 @@ The last line thanks `billg`, `mikehal`, `steveb`, and `t-bear`[^disc8].
 All 31 text blocks, including the dedication and headings, match the compiled resource input[^disc9]
 and the bytes in the rebuilt `SHELL.DLL` after accounting for the shell’s text encoding[^disc10].
 
-## Two experiments on the rebuilt desktop
+## Desktop experiments
 
-### Calculator remembers the last operation
+### Calculator on repeat
 
 The programmer responsible for repeated presses of `=` doubts they can explain the feature[^disc11].
 
@@ -71,7 +71,7 @@ A few lines later, a comment explains it[^disc12]. The first equals saves the se
 
 We used [the desktop Calculator](docs/build.md#two-calculator-builds), which links the CD’s alternate math library. The historical build still imports `WIN87EM.DLL`. This test covers repeated addition. We haven’t compared the scientific functions across builds.
 
-### Notepad keeps a diary
+### Notepad’s diary
 
 Put `.LOG` at the very start of a text file, save it, close it, and reopen it in Notepad. The program compares exactly four characters[^disc14], including the uppercase letters. It moves to the end and inserts the date and time[^disc15]. Save again to keep the new entry. The test file contained only the marker and one sentence when Notepad opened it.
 
@@ -79,7 +79,7 @@ Put `.LOG` at the very start of a text file, save it, close it, and reopen it in
 | --- | --- |
 | ![Notepad has added a time and date under the original sentence. Calculator shows 21.](docs/images/notepad-log-calculator.png) | ![About Calculator credits Kraig Brockschmidt and shows Windows 3.1 Standard Mode.](docs/images/calculator-author.png) |
 
-## People in the code
+## Who built Windows?
 
 | Name or alias as recorded | What the source credits |
 | --- | --- |
@@ -92,7 +92,7 @@ Put `.LOG` at the very start of a text file, save it, close it, and reopen it in
 | Jean-Francois Peyroux (`jeanp`) and Raymond Endres (`rayen`) | The TrueType source pairs names with two development aliases in THUNK32.ASM[^disc28] and SCP.ASM[^disc29]. |
 | Wes Cherry | Solitaire loads his credit[^disc30] from its US resources[^disc31] for the ordinary About dialog. |
 
-## Two hidden game controls
+## Game secrets
 
 These findings come from reading the game sources. The desktop test does not run either game.
 
@@ -105,11 +105,11 @@ These findings come from reading the game sources. The desktop test does not run
 
 Solitaire’s card back dialog[^disc38] calls its own control flow a “slimy fall through hack of doom.”
 
-## The tutorial has a sundae calculator
+## The sundae tutorial
 
 The dialog box lesson[^disc39] lets you build a sundae. The tutorial even supplies three recipes[^disc40] as sample documents. Its simulated Open dialog recognizes `chocolat.wri`, `strawber.wri`, and `vanilla.wri`[^disc41]. Type your own filename and `DIALOG.C` overrides your choice[^disc42] and serves chocolate.
 
-### How much is a scoop of maple yogurt?
+### Maple yogurt math
 
 The calorie tables[^disc43] call the three bases chocolate, strawberry, and vanilla. Follow the button identifiers[^disc44] to the English lesson text[^disc45] and the customer is choosing Premium Ice Cream, Low-Fat Ice Cream, or Yogurt. The arrow control goes up to five scoops.
 
@@ -127,7 +127,7 @@ The flavor list[^disc46] has a second surprise. The program loads the strings by
 
 The two topping checkboxes[^disc49] add 123 for chocolate sauce and 90 for nuts. The program adds the flavor once[^disc50], so one scoop of maple yogurt with no extras comes to **101**. These are sample numbers from the lesson.
 
-### A private menu for the people testing the lessons
+### The testers’ menu
 
 The tutorial makefile[^disc51] documents a private build selected with `nmake private=`. Its keyboard handler[^disc52] gives testers a few shortcuts that the normal release leaves out.
 
@@ -153,7 +153,7 @@ The opening cafeteria review carries Edwin Hoogerbeets’s byline. Other message
 - `1231: A Lunch Oddessy`[^disc67] credits Building 5 Cafeteria and Magic with special effects. Its invented reviews include Bill Gates, Steve Ballmer, and a hungry Roger Ebert.
 - The last seven messages[^disc68] have empty bodies. Sort the subject lines by the messages’ `Date` headers on August 30, 1990 and you get the whole invitation, one fragment at a time. Edwin wanted everyone to meet in Building 1 at 12:30.
 
-## WinHelp in the developers’ own words
+## WinHelp banter
 
 **A first revision note.** On July 24, 1990, JohnSc wrote in the OS/2 layer’s assertion handler[^disc69], “My first revision history comment! Oh boy!” The change routes messages to standard output so testers can save them more easily. JohnSc also takes responsibility for the whole sort directory[^disc70]. The README calls the copy “insurance” and gives the upstream location as `\\looney\tunes`.
 
@@ -163,7 +163,7 @@ The opening cafeteria review carries Edwin Hoogerbeets’s byline. Other message
 
 **The mystical incantation.** `HWPROC.C`[^disc76] starts a workaround with “Kids - Don't try this at home.” It credits Raman with a way to get an older computer-based training program to leave Help alone. The code looks for a window called `CbtComm`, sends two messages, and displays a warning about the tutorial.
 
-## A trip through the DOS extender
+## DOS and the kernel
 
 In `DXVCPIBT.ASM`[^disc77], a memory manager check reads like a story. All the names below are real assembly labels.
 
@@ -172,7 +172,7 @@ In `DXVCPIBT.ASM`[^disc77], a memory manager check reads like a story. All the n
 3. On failure, `This_Little_Piggy_Stayed_Home`[^disc81] tries the next name. On success, `Ask_The_Wizard` checks whether the memory manager provides the interface Windows needs.
 4. `Ding_Dong_The_Witch_Is_Dead`[^disc82] sets the carry flag to report failure. Both paths go home through `Were_Not_In_Kansas_Anymore_Toto`.
 
-### The Box of Doom and other serious business
+### The Box of Doom
 
 - **An unpopular dialog.** Earle R. Horton’s May 1991 entry[^disc83] calls the Unrecoverable Application Error dialog the “box that everyone seems to dislike so much.” The kernel procedure is `Display_Box_of_Doom`. Its private formatter[^disc84] asks, “Can we find a module to blame?”
 - **A boot sector that goes nowhere.** The DOS RAM drive needs a recognizable disk layout[^disc85] and warns that nobody should ever execute the boot code. The entire stub[^disc86] is a jump straight back to itself. The driver compares those bytes[^disc87] when checking a disk.
@@ -180,15 +180,15 @@ In `DXVCPIBT.ASM`[^disc77], a memory manager check reads like a story. All the n
 - **An OS/2 deadline.** Kernel code for expanding data segments for OS/2’s `m.exe`[^disc90] admits that “Due to the late date this is being sleazed in instead of being done right.” The author sketches the preferred solution in the next three lines.
 - **Who gets a function?** David N. Weise’s July 1989 entry[^disc91] describes `GetWinFlags` as a convenience “for those wimps that can't import __WinFlags properly!” A separate list box helper[^disc92] is actually named `LBTabTheTextOutForWimps`.
 
-## What the applications were thinking
+## Windows quirks
 
-### The printer is probably fine
+### Printing on faith
 
 Print Manager[^disc93] accepts both `WN_SUCCESS` and `WN_CONNECTION_CLOSED` when looking up a network printer. The programmer says they keep their fingers crossed until the actual print job.
 
 The common dialog spinner[^disc94] has a similar philosophy. Just before calling `SetWindowPos` if the new rectangle differs from the old one, it says “Keep our fingers crossed--hope this isn't infinite”.
 
-### Everyday decisions
+### App oddities
 
 | Application | What the source says |
 | --- | --- |
@@ -201,7 +201,7 @@ The common dialog spinner[^disc94] has a similar philosophy. Just before calling
 | MIDI Mapper | `hBanana` and `rcBanana`[^disc106] position the “banana button.” Its click handler[^disc107] switches patch numbering[^disc108] between 0–127 and 1–128. |
 | MIDI Mapper, again | The editor README[^disc109] explains that the properties dialog can check for duplicate names during Save As. The author then admits to having no way to invoke Save As in that version. |
 
-### In the window manager, debugger, and drivers
+### Drivers and debugging
 
 - USER.DEF[^disc110] assigns ordinal 301 to `BOZOSLIVEHERE`. The assembly entry point[^disc111] issues a debug warning before jumping to the edit control’s window procedure.
 - The 386 standalone debug dump[^disc112] tells the reader to fetch pencil and paper, then shouts “DO NOT INJURE YOUR BRAIN BY BEING A BOZO!!!!!!!!”
@@ -213,7 +213,7 @@ The common dialog spinner[^disc94] has a similar philosophy. Just before calling
 - Windows hook code[^disc120] calls an Excel compatibility fix a “Sleazy hack from hell.” Excel put code in a block of allocated memory. When the usual module lookup failed, Windows tried another way to find the owner.
 - The mouse driver’s “secret” capital M call[^disc121] returns the address of a copyright string[^disc122]. The Windows swapper[^disc123] checks its first two letters to identify an old Microsoft mouse driver.
 
-## In the build room
+## Build stories
 
 **Six ways to write a path.** Windows Setup’s `fnEditPath`[^disc124] has to edit `AUTOEXEC.BAT`. The developer vents about the number of ways people write a search path. All six examples, including variations with spaces and an optional `SET`, work in DOS.
 
@@ -223,7 +223,7 @@ The Setup test program[^disc125] sets its installation path to `C:\goober`. Its 
 
 **An apology from Windows Write.** In January 1988, the OEM Support Group[^disc130] calls Windows Write a “weird bird” because it requires a separate set of tools. The group signs an apology and promises to try to fix it. Thirteen months later[^disc131], `pault` reports that the Windows 3.0 build is working with the shared development tools. By October 1989[^disc132], the same file records the removal of a printer feature “primarily because none of the other apps had it!”
 
-## Further documentation
+## Further reading
 
 [Build and test the desktop](docs/build.md) · [Explore the architecture and OS/2 changes](docs/architecture.md)
 
