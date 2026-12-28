@@ -31,19 +31,14 @@ The analysis follows clues in code, comments, and internal mail to find out who 
 ## Run the desktop
 
 Install Python 3.9 or later and [DOSBox Staging](https://www.dosbox-staging.org/). Make sure `dosbox-staging` is on your PATH.
-Save [`Win31.bin` from the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/) next to `README.md`.
-Run all commands from the repository root.
+Download [`Win31.bin` from the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/).
 
-[Prepare the disc](docs/build.md#prepare-the-disc) once.
+**If you see `Win31.bin` beside a `source/` directory**, use the [commands for that layout](docs/build.md#run-from-the-disc-folder).
+
+For a standard checkout, save `Win31.bin` next to `README.md` and run these commands from the folder containing `tools/`.
 
 ```sh
 python3 tools/disc.py extract Win31.bin out/disc
-python3 tools/disc.py verify Win31.bin out/disc
-```
-
-Build and start Windows.
-
-```sh
 python3 tools/build_apps.py --desktop
 python3 tools/run_desktop.py
 ```

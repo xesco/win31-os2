@@ -56,6 +56,9 @@ def main():
     if hashlib.sha256(image).hexdigest() != SHA256:
         raise SystemExit("Unexpected image SHA-256")
     extracting = args.action == "extract"
+    if extracting and args.root.is_dir():
+        print(f"{args.root} already exists. Verifying existing files.")
+        extracting = False
     if extracting:
         args.root.mkdir()
     descriptor = sector_data(image, 18, 2048)
@@ -71,7 +74,7 @@ def main():
                 out.write(data)
             stamp = timestamp(entry)
             os.utime(path, (stamp, stamp))
-        if path.is_symlink() or path.read_bytes() != data:
+        if path.is_symlink() or not path.is_file() or path.read_bytes() != data:
             raise SystemExit(f"File mismatch: {path}")
         count += 1
         total += len(data)
