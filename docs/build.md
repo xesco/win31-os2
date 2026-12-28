@@ -6,16 +6,18 @@ The tested host was Apple Silicon macOS with Python 3.13.7 and DOSBox Staging 0.
 
 ## Prepare the disc
 
-Run all commands from the repository root. Save `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/) next to `README.md`.
-The checkout includes `out/`. Extract the disc once into `out/disc/`, then verify the files.
+Download `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/).
+If your folder contains `Win31.bin` and `source/tools/`, skip to [Run from the disc folder](#run-from-the-disc-folder).
+
+For a standard checkout, save `Win31.bin` next to `README.md`. Run the following command from the folder containing `tools/` and `out/`.
 
 ```sh
 python3 tools/disc.py extract Win31.bin out/disc
-python3 tools/disc.py verify Win31.bin out/disc
 ```
 
 The [extractor](../tools/disc.py) checks the SHA-256 of the specific MODE1/2352 dump before writing to a new directory.
-It restores Joliet names and file timestamps. Verification checks 15,071 files totaling 180,765,724 bytes.
+It restores Joliet names and file timestamps and verifies 15,071 files totaling 180,765,724 bytes.
+If the output directory already exists, the same command verifies its contents without overwriting files.
 The dump log records one skipped sector. An independent check of the sector error detection codes found one mismatch at sector 100,493. The filesystem ends at sector 100,340, so the mismatch lies outside the file data.
 
 If a previous extraction already exists at the repository root (`win31/win31/BUILD.BAT` and `readme.txt`), the builder uses it first. Skip extraction and run `python3 tools/disc.py verify Win31.bin .` instead.
@@ -39,6 +41,20 @@ Each launch creates a new guest drive under `out/run-*/drive`. Files you save st
 
 The launcher uses `desktop/CALC.EXE`, built with the alternate math library on the CD.
 The [historical build](#two-calculator-builds) stays at the root of the output directory and still needs `WIN87EM.DLL`.
+
+## Run from the disc folder
+
+If `Win31.bin` and the checkout named `source/` are side by side, run these commands from the folder containing both.
+This keeps the extracted files and the build together under `source/out/`.
+
+```sh
+python3 source/tools/disc.py extract Win31.bin source/out/disc
+python3 source/tools/build_apps.py --desktop
+python3 source/tools/run_desktop.py
+```
+
+For later launches, repeat only the last command. To test without opening a window, run `python3 source/tools/run_desktop.py --test`.
+If your checkout has a different name, replace `source/` in each path with that name.
 
 ## Test without opening a window
 
