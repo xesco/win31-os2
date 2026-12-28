@@ -4,17 +4,13 @@ This project explores the Windows 3.1 source code for IBM OS/2 v2.x. We used the
 
 The analysis follows clues in code, comments, and internal mail to find out who built Windows, how they worked around bugs, and what they hid in familiar applications. The screenshots show what we could reproduce, from the hidden credits to Notepad’s diary feature.
 
-[Build and test the desktop](docs/build.md) · [Explore the architecture and OS/2 changes](docs/architecture.md)
-
-The build tools use `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/). This repository excludes the original source, compilers, disc image, and rebuilt binaries.
-
 ## People, jokes, and Easter eggs
 
 Open Program Manager’s About dialog three times with the right gesture and **240 credits** scroll past a presenter in a yellow jacket. Elsewhere on the CD we found a sundae calculator, a kernel routine called the “Box of Doom,” and 5,420 lines of lunch mail.
 
 Numbered notes give paths and line numbers relative to the disc root. Some comments contain the developers’ original profanity.
 
-[Hidden credits](#the-windows-team-hid-its-credits-in-the-about-dialog) · [Desktop experiments](#two-experiments-on-the-rebuilt-desktop) · [People](#people-in-the-code) · [Games](#two-hidden-game-controls) · [Ice cream](#the-tutorial-has-a-sundae-calculator) · [Lunch mail](#microsoft-lunch-30) · [WinHelp](#winhelp-in-the-developers-own-words) · [DOS and the kernel](#a-trip-through-the-dos-extender) · [Applications](#what-the-applications-were-thinking) · [Build room](#in-the-build-room)
+[Hidden credits](#the-windows-team-hid-its-credits-in-the-about-dialog) · [Desktop experiments](#two-experiments-on-the-rebuilt-desktop) · [People](#people-in-the-code) · [Games](#two-hidden-game-controls) · [Ice cream](#the-tutorial-has-a-sundae-calculator) · [Lunch mail](#microsoft-lunch-30) · [WinHelp](#winhelp-in-the-developers-own-words) · [DOS and the kernel](#a-trip-through-the-dos-extender) · [Applications](#what-the-applications-were-thinking) · [Build room](#in-the-build-room) · [Further documentation](#further-documentation)
 
 ## The Windows team hid its credits in the About dialog
 
@@ -205,6 +201,12 @@ The Setup test program[^disc125] sets its installation path to `C:\goober`. Its 
 **The build scripts talk back.** WinHelp’s `HMAKE.BAT`[^disc127] tells developers why it needs special flags to pass options with equals signs, ending with “(Thank you DOS).” The Sonic build script[^disc128] complains that DOS is “too stupid” to make the environment change it wants. It repeats the complaint in the help text it prints[^disc129].
 
 **An apology from Windows Write.** In January 1988, the OEM Support Group[^disc130] calls Windows Write a “weird bird” because it requires a separate set of tools. The group signs an apology and promises to try to fix it. Thirteen months later[^disc131], `pault` reports that the Windows 3.0 build is working with the shared development tools. By October 1989[^disc132], the same file records the removal of a printer feature “primarily because none of the other apps had it!”
+
+## Further documentation
+
+[Build and test the desktop](docs/build.md) · [Explore the architecture and OS/2 changes](docs/architecture.md)
+
+The build tools use `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/). This repository excludes the original source, compilers, disc image, and rebuilt binaries.
 
 [^disc1]: `win31/win31/core/shell/library/MAKEFILE:40`
 [^disc2]: `win31/win31/core/shell/progman/PMCOMMAN.C:652`
