@@ -58,7 +58,7 @@ def verify(drive):
         raise SystemExit(f"Unexpected Calculator results: {results!r}")
     passed = drive / "PASSED.TXT"
     if not passed.exists() or passed.read_bytes() != b"PASS" or not (drive / "DONE.TXT").exists():
-        raise SystemExit("The guest did not confirm all five windows and return to DOS.")
+        raise SystemExit("The guest did not confirm all five windows, the serial mouse and the return to DOS.")
     image = drive / "DESKTOP.BMP"
     data = image.read_bytes()
     if data[:2] != b"BM" or len(data) != 118 + 640*480//2 or len(set(data[118:])) < 4:
@@ -86,7 +86,9 @@ def main():
     prepare(args.build, drive, args.test)
     command = [
         "dosbox-staging", "--noprimaryconf", "--nolocalconf", "--set", "output=texture",
-        "--set", "nosound=true", "--set", "cpu_cycles=150000", "-c", "mount c .",
+        "--set", "nosound=true", "--set", "cpu_cycles=150000",
+        # Under DOS, MSCMOUSE.DRV probes the serial ports instead of using INT 33h.
+        "--set", "serial1=mouse model:2button", "-c", "mount c .",
         "-c", "config -securemode", "-c", r"c:\start.bat", "--exit",
     ]
     env = dict(os.environ, HOME=str(home))

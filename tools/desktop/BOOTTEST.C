@@ -67,6 +67,24 @@ static BOOL arrange(LPSTR className, int x, int y, int width, int height)
     return IsWindowVisible(window);
 }
 
+/* MSCMOUSE.DRV reports a three-button fallback even on an empty port.
+   Inquire (ordinal 1) returns the Win 3.1 MOUSEINFO fields from core/user/USER.H. */
+static BOOL test_mouse(void)
+{
+    typedef void (FAR PASCAL *Inquire)(LPVOID);
+    static struct {
+        BYTE present, relative;
+        int buttons, rate, xThreshold, yThreshold, xResolution, yResolution, port;
+    } mouse;
+    HMODULE driver = GetModuleHandle("MOUSE");
+    Inquire inquire;
+    if (!driver) return FALSE;
+    inquire = (Inquire)GetProcAddress(driver, MAKEINTRESOURCE(1));
+    if (!inquire) return FALSE;
+    inquire(&mouse);
+    return mouse.present && mouse.buttons == 2 && mouse.port == 1;
+}
+
 /* Button and display IDs from apps/calc/SCICALC.H. */
 static BOOL test_calculator(void)
 {
@@ -111,7 +129,10 @@ int PASCAL WinMain(HINSTANCE instance, HINSTANCE prev, LPSTR cmd, int show)
     ok &= arrange("Notepad", 22, 296, 340, 160);
     ok &= arrange("Clock", 456, 16, 164, 164);
     ok &= arrange("SciCalc", 369, 197, 0, 0);
-    if (test) ok &= test_calculator();
+    if (test) {
+        ok &= test_mouse();
+        ok &= test_calculator();
+    }
     wait_for_paint(800L);
     if (test) {
         if (capture() && ok) {

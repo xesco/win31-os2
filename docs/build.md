@@ -37,6 +37,9 @@ python3 source/tools/build_apps.py --desktop
 python3 source/tools/run_desktop.py
 ```
 
+Click once inside the DOSBox window to capture the mouse. Subsequent clicks go to Windows.
+To [release the mouse](https://www.dosbox-staging.org/0.83/manual/appendices/shortcuts/#input), middle-click or press **Cmd+F10** on macOS or **Ctrl+F10** on Windows and Linux.
+
 To launch again, run just `python3 source/tools/run_desktop.py`. Each successful build with `--desktop` replaces
 `source/out/desktop`. If compilation fails, the launcher still uses the last successful build.
 
@@ -52,7 +55,7 @@ The [historical build](#two-calculator-builds) at `source/out/desktop/CALC.EXE` 
 python3 source/tools/run_desktop.py --test
 ```
 
-The test checks imports against both kernels, boots standard mode, verifies five visible windows and seven Calculator results, and returns to DOS.
+The test checks imports against both kernels and boots standard mode. It verifies that the driver detected a two-button mouse on COM1, checks five visible windows and seven Calculator results, then returns to DOS.
 The guest drive contains `DESKTOP.BMP`, `CALC.TXT`, and `WINDOWS/BOOTLOG.TXT`.
 
 ## Compare the build with local reference files
@@ -107,6 +110,9 @@ The [launcher](../tools/run_desktop.py) prepares a fresh C drive. It uses a mini
 based on the setup template<sup>[179](references.md#ref-179)</sup>. The empty network driver entry disables the lookup for NETWORK.DRV.
 The launcher starts `WIN /S /B` for standard mode with boot logging. Reversing the switches left Program Manager trying to open a file named `/s` during testing.
 
+The launcher sets `serial1=mouse model:2button` in DOSBox Staging. Under DOS, `MSCMOUSE.DRV` probes the serial ports directly.
+With no serial mouse attached, the driver still loads and reports a three-button fallback. The boot test checks the port and button count through the driver's `Inquire` function. To check movement and clicks, launch interactively and click a digit in Calculator.
+
 [BOOTTEST.C](../tools/desktop/BOOTTEST.C) is a new Win16 helper built with the archived compiler.
 Program Manager starts it through the Load entry in WIN.INI. It opens File Manager, Notepad, Clock, and Calculator and arranges the windows.
 In test mode, the helper checks each window class and visibility, captures the 640 by 480 VGA screen through GDI, and calls ExitWindows.
@@ -138,7 +144,7 @@ After normalizing the NE checksum, module order, and relocation records, the old
 The [import checker](../tools/check_imports.py) reads NE segment relocations and looks up each imported ordinal in the target module's export table.
 It counts each caller, module, and ordinal combination once. It checks both kernel variants separately.
 The core check uses the historical Calculator and resolves 726 imports with each kernel. It lists external modules separately.
-The desktop check uses the alternate Calculator, includes `BOOTTEST.EXE`, and resolves 1,521 imports with each kernel.
+The desktop check uses the alternate Calculator, includes `BOOTTEST.EXE`, and resolves 1,523 imports with each kernel.
 It rejects every unresolved static import. The DOS startup binaries are outside the count.
 It cannot verify dynamic lookups, calling conventions, or runtime behavior.
 
