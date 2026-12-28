@@ -6,35 +6,33 @@ The tested host was Apple Silicon macOS with Python 3.13.7 and DOSBox Staging 0.
 
 ## Prepare the disc
 
-Select `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/). Save it one directory above the repository.
-From the repository root, extract it once into the ignored `out/disc/` directory.
+Run all commands from the repository root. Save `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/) next to `README.md`.
+The checkout includes `out/`. Extract the disc once into `out/disc/`, then verify the files.
 
 ```sh
-mkdir -p out
-python3 tools/disc.py extract ../Win31.bin out/disc
-python3 tools/disc.py verify ../Win31.bin out/disc
+python3 tools/disc.py extract Win31.bin out/disc
+python3 tools/disc.py verify Win31.bin out/disc
 ```
 
 The [extractor](../tools/disc.py) checks the SHA-256 of the specific MODE1/2352 dump before writing to a new directory.
 It restores Joliet names and file timestamps. Verification checks 15,071 files totaling 180,765,724 bytes.
 The dump log records one skipped sector. An independent check of the sector error detection codes found one mismatch at sector 100,493. The filesystem ends at sector 100,340, so the mismatch lies outside the file data.
 
-If a previous extraction already exists at the repository root (`win31/win31/BUILD.BAT` and `readme.txt`), the builder uses it first. Skip extraction and run `python3 tools/disc.py verify ../Win31.bin .` instead.
+If a previous extraction already exists at the repository root (`win31/win31/BUILD.BAT` and `readme.txt`), the builder uses it first. Skip extraction and run `python3 tools/disc.py verify Win31.bin .` instead.
 Keep the disc, its files and all build outputs out of Git. The [source references](references.md#build-guide) give paths relative to the extracted disc.
 
 ## Build and run the desktop
 
-Run the build from the repository root. It runs historical compilers in temporary DOS drives.
+After [preparing the disc](#prepare-the-disc), build and launch Windows. The build runs the historical compilers in temporary DOS drives.
 
 ```sh
 python3 tools/build_apps.py --desktop
+python3 tools/run_desktop.py
 ```
 
-The build prints a new output directory under `out/`. Substitute that directory for `out/apps-XXXXXXXX` below.
-
-```sh
-python3 tools/run_desktop.py out/apps-XXXXXXXX
-```
+To launch again, run just `python3 tools/run_desktop.py`. Each successful build with `--desktop` replaces
+`out/desktop`. If compilation fails, the launcher still uses the last successful build.
+To run a different build, pass its directory to `run_desktop.py`.
 
 Program Manager starts with File Manager, Notepad, Clock, and Calculator. To quit, choose **File > Exit Windows** in Program Manager.
 Each launch creates a new guest drive under `out/run-*/drive`. Files you save stay there. Later launches start fresh.
@@ -45,7 +43,7 @@ The [historical build](#two-calculator-builds) stays at the root of the output d
 ## Test without opening a window
 
 ```sh
-python3 tools/run_desktop.py --test out/apps-XXXXXXXX
+python3 tools/run_desktop.py --test
 ```
 
 The test checks imports against both kernels, boots standard mode, verifies five visible windows and seven Calculator results, and returns to DOS.
@@ -53,18 +51,16 @@ The guest drive contains `DESKTOP.BMP`, `CALC.TXT`, and `WINDOWS/BOOTLOG.TXT`.
 
 ## Compare the build with local reference files
 
-Run these commands from the build output directory.
+Check the desktop files against the reference hashes and verify their imports.
 
 ```sh
-shasum -a 256 -c ../../tools/apps.sha256
-shasum -a 256 -c ../../tools/core.sha256
-shasum -a 256 -c ../../tools/desktop.sha256
-python3 ../../tools/check_imports.py --desktop .
+sed 's|  |  out/desktop/|' tools/apps.sha256 tools/core.sha256 tools/desktop.sha256 | shasum -a 256 -c -
+python3 tools/check_imports.py --desktop out/desktop
 ```
 
-For a smaller build, `python3 tools/build_apps.py --core` produces the application and core sets.
-Use `python3 tools/check_imports.py out/apps-XXXXXXXX` to check those modules.
-With no options, `build_apps.py` builds the common dialogs, supporting libraries, Clock, Notepad, and Calculator.
+For a smaller build, `python3 tools/build_apps.py --core` produces the application and core sets in `out/core`.
+Use `python3 tools/check_imports.py out/core` to check those modules.
+With no options, `build_apps.py` builds the common dialogs, supporting libraries, Clock, Notepad, and Calculator in `out/apps`.
 
 ## Build order
 

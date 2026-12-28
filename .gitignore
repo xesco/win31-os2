@@ -6,6 +6,7 @@
 /docs/people-and-easter-eggs.md
 
 # Local builds and caches
-/out/
+/out/*
+!/out/.gitkeep
 __pycache__/
 .DS_Store

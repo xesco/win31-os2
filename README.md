@@ -6,6 +6,7 @@ The analysis follows clues in code, comments, and internal mail to find out who 
 
 ## Index
 
+- [Run the desktop](#run-the-desktop)
 - [Discoveries](#discoveries)
 - [Hidden credits](#hidden-credits)
 - [Desktop experiments](#desktop-experiments)
@@ -26,6 +27,30 @@ The analysis follows clues in code, comments, and internal mail to find out who 
   - [Drivers and debugging](#drivers-and-debugging)
 - [Build stories](#build-stories)
 - [Further reading](#further-reading)
+
+## Run the desktop
+
+Install Python 3.9 or later and [DOSBox Staging](https://www.dosbox-staging.org/). Make sure `dosbox-staging` is on your PATH.
+Save [`Win31.bin` from the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/) next to `README.md`.
+Run all commands from the repository root.
+
+[Prepare the disc](docs/build.md#prepare-the-disc) once.
+
+```sh
+python3 tools/disc.py extract Win31.bin out/disc
+python3 tools/disc.py verify Win31.bin out/disc
+```
+
+Build and start Windows.
+
+```sh
+python3 tools/build_apps.py --desktop
+python3 tools/run_desktop.py
+```
+
+To launch again, run just `python3 tools/run_desktop.py`. It uses the last successful build in `out/desktop` and starts with a fresh guest drive.
+
+To [test the desktop without opening a window](docs/build.md#test-without-opening-a-window), run `python3 tools/run_desktop.py --test`.
 
 ## Discoveries
 

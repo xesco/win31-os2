@@ -169,19 +169,7 @@ def run_stage(stage, work, out):
         print(hashlib.sha256(data).hexdigest(), target.relative_to(out), flush=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--core", action="store_true", help="also build both kernels, USER and GDI")
-    parser.add_argument("--desktop", action="store_true",
-                        help="include the core, shell, managers, drivers and VGA startup")
-    args = parser.parse_args()
-    if not (SOURCE / "BUILD.BAT").is_file():
-        parser.error("Missing local Win31 files. See 'Prepare the disc' in README.md.")
-    if not shutil.which("dosbox-staging"):
-        raise SystemExit("Add dosbox-staging to PATH first.")
-    (ROOT / "out").mkdir(exist_ok=True)
-    out = Path(tempfile.mkdtemp(prefix="apps-", dir=ROOT / "out"))
-    print(f"Logs and results in {out}", flush=True)
+def build(args, out):
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
         run_stage("libs", work, out)
@@ -198,6 +186,45 @@ def main():
                 jobs.append(pool.submit(run_stage, "shell", work, out))
             for job in jobs:
                 job.result()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--core", action="store_true", help="also build both kernels, USER and GDI")
+    parser.add_argument("--desktop", action="store_true",
+                        help="include the core, shell, managers, drivers and VGA startup")
+    args = parser.parse_args()
+    if not (SOURCE / "BUILD.BAT").is_file():
+        parser.error("Missing local Win31 files. See 'Prepare the disc' in docs/build.md.")
+    if not shutil.which("dosbox-staging"):
+        raise SystemExit("Add dosbox-staging to PATH first.")
+    target = "desktop" if args.desktop else "core" if args.core else "apps"
+    result = ROOT / "out" / target
+    result.parent.mkdir(exist_ok=True)
+    if result.is_symlink() or (result.exists() and not (result / ".built").is_file()):
+        parser.error(f"Move {result} aside before building. It is not a managed build directory.")
+    # Keep the last successful build available until every stage passes.
+    staging = Path(tempfile.mkdtemp(prefix=f".{target}-", dir=result.parent))
+    out = staging / "build"
+    out.mkdir()
+    print(f"Building {result}", flush=True)
+    try:
+        build(args, out)
+    except BaseException:
+        print(f"Build failed. Logs and partial results in {out}", flush=True)
+        raise
+    (out / ".built").touch()
+    previous = staging / "previous"
+    if result.exists():
+        result.rename(previous)
+    try:
+        out.rename(result)
+    except OSError:
+        if previous.exists() and not result.exists():
+            previous.rename(result)
+        raise
+    shutil.rmtree(staging)
+    print(f"Logs and results in {result}", flush=True)
 
 
 if __name__ == "__main__":

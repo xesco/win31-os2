@@ -67,9 +67,12 @@ def verify(drive):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("build", type=Path, help="directory printed by build_apps.py --desktop")
+    parser.add_argument("build", type=Path, nargs="?", default=HERE.parent / "out/desktop",
+                        help="desktop build directory (default: out/desktop)")
     parser.add_argument("--test", action="store_true", help="capture the screen and exit automatically")
     args = parser.parse_args()
+    if not args.build.is_dir():
+        parser.error(f"Missing {args.build}. Run python3 tools/build_apps.py --desktop first.")
     if not shutil.which("dosbox-staging"):
         parser.error("Add dosbox-staging to PATH first.")
     check_imports(args.build, desktop=True)
