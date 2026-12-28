@@ -1,4 +1,6 @@
-# Windows 3.1 for OS/2 · People, jokes, and Easter eggs
+# Windows 3.1 for OS/2
+
+## People, jokes, and Easter eggs
 
 Open Program Manager’s About dialog three times with the right gesture and **240 credits** scroll past a presenter in a yellow jacket. The Windows 3.1 for IBM OS/2 v2.x CD also holds a sundae calculator, a kernel routine called the “Box of Doom,” and 5,420 lines of lunch mail.
 
