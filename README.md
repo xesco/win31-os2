@@ -33,19 +33,23 @@ The analysis follows clues in code, comments, and internal mail to find out who 
 Install Python 3.9 or later and [DOSBox Staging](https://www.dosbox-staging.org/). Make sure `dosbox-staging` is on your PATH.
 Download [`Win31.bin` from the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/).
 
-**If you see `Win31.bin` beside a `source/` directory**, use the [commands for that layout](docs/build.md#run-from-the-disc-folder).
-
-For a standard checkout, save `Win31.bin` next to `README.md` and run these commands from the folder containing `tools/`.
+Run every command from the folder containing `Win31.bin`. If you haven't cloned the repository yet, clone it there as `source/`.
 
 ```sh
-python3 tools/disc.py extract Win31.bin out/disc
-python3 tools/build_apps.py --desktop
-python3 tools/run_desktop.py
+git clone https://github.com/xesco/win31-os2.git source
 ```
 
-To launch again, run just `python3 tools/run_desktop.py`. It uses the last successful build in `out/desktop` and starts with a fresh guest drive.
+With `Win31.bin` and `source/` side by side, [prepare the disc](docs/build.md#prepare-the-disc), build Windows and start the desktop.
 
-To [test the desktop without opening a window](docs/build.md#test-without-opening-a-window), run `python3 tools/run_desktop.py --test`.
+```sh
+python3 source/tools/disc.py extract Win31.bin source/out/disc
+python3 source/tools/build_apps.py --desktop
+python3 source/tools/run_desktop.py
+```
+
+To launch again, run just `python3 source/tools/run_desktop.py`. It uses the last successful build in `source/out/desktop` and starts with a fresh guest drive.
+
+To [test the desktop without opening a window](docs/build.md#test-without-opening-a-window), run `python3 source/tools/run_desktop.py --test`.
 
 ## Discoveries
 
