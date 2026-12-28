@@ -1,0 +1,11 @@
+# Private disc inputs, original notes and extracted artwork
+/win31/
+/readme.txt
+/Win31.*
+/docs/images/watson-faces.png
+/docs/people-and-easter-eggs.md
+
+# Local builds and caches
+/out/
+__pycache__/
+.DS_Store
