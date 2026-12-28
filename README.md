@@ -47,6 +47,8 @@ python3 source/tools/build_apps.py --desktop
 python3 source/tools/run_desktop.py
 ```
 
+Click inside the DOSBox window to capture the mouse. Press **Cmd+F10** on macOS or **Ctrl+F10** on Windows and Linux to release it.
+
 To launch again, run just `python3 source/tools/run_desktop.py`. It uses the last successful build in `source/out/desktop` and starts with a fresh guest drive.
 
 To [test the desktop without opening a window](docs/build.md#test-without-opening-a-window), run `python3 source/tools/run_desktop.py --test`.
