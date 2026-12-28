@@ -8,7 +8,7 @@ The tested host was Apple Silicon macOS with Python 3.13.7 and DOSBox Staging 0.
 
 ## Prepare the disc
 
-Supply your own copy of the Win31 CD. Put `Win31.bin` one directory above the repository.
+Select `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/). Save it one directory above the repository.
 From the repository root, extract it once into the ignored `out/disc/` directory.
 
 ```sh

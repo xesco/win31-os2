@@ -6,7 +6,7 @@ The analysis follows clues in code, comments, and internal mail to find out who 
 
 [Build and test the desktop](docs/build.md) · [Explore the architecture and OS/2 changes](docs/architecture.md)
 
-The build tools require your own copy of the CD. This repository excludes the original source, compilers, disc image, and rebuilt binaries.
+The build tools use `Win31.bin` from the [Win31 CD files on the Internet Archive](https://archive.org/download/ibm-os2-v2.x-windows-3.1-source-code/). This repository excludes the original source, compilers, disc image, and rebuilt binaries.
 
 ## People, jokes, and Easter eggs
 
