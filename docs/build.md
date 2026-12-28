@@ -2,7 +2,7 @@
 
 [Discoveries](../README.md) · [Source map](architecture.md) · [Build order](#build-order) · [Diagnostics](#diagnostics)
 
-The [build script](../tools/build_apps.py) runs the archived makefiles and tools in DOSBox Staging.
+The [build script](../tools/build_apps.py) runs the archived makefiles and tools in [DOSBox Staging](https://www.dosbox-staging.org/).
 Use Python 3.9 or later and `dosbox-staging` on your PATH.
 The tested host was Apple Silicon macOS with Python 3.13.7 and DOSBox Staging 0.83.1.
 

@@ -1,6 +1,6 @@
 # Windows 3.1 for OS/2
 
-This project explores the Windows 3.1 source code for IBM OS/2 v2.x. We used the compilers and makefiles on the Win31 CD to rebuild a working VGA desktop and run it in Windows standard mode under DOSBox Staging.
+This project explores the Windows 3.1 source code for IBM OS/2 v2.x. We used the compilers and makefiles on the Win31 CD to rebuild a working VGA desktop and run it in Windows standard mode under [DOSBox Staging](https://www.dosbox-staging.org/).
 
 The analysis follows clues in code, comments, and internal mail to find out who built Windows, how they worked around bugs, and what they hid in familiar applications. The screenshots show what we could reproduce, from the hidden credits to Notepad’s diary feature.
 
