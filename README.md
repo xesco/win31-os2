@@ -10,7 +10,14 @@ Open Program Manager’s About dialog three times with the right gesture and **2
 
 Numbered notes give paths and line numbers relative to the disc root. Some comments contain the developers’ original profanity.
 
-[Hidden credits](#the-windows-team-hid-its-credits-in-the-about-dialog) · [Desktop experiments](#two-experiments-on-the-rebuilt-desktop) · [People](#people-in-the-code) · [Games](#two-hidden-game-controls) · [Ice cream](#the-tutorial-has-a-sundae-calculator) · [Lunch mail](#microsoft-lunch-30) · [WinHelp](#winhelp-in-the-developers-own-words) · [DOS and the kernel](#a-trip-through-the-dos-extender) · [Applications](#what-the-applications-were-thinking) · [Build room](#in-the-build-room) · [Further documentation](#further-documentation)
+### Explore the discoveries
+
+| On the desktop | Behind the scenes | Technical notes |
+| --- | --- | --- |
+| [Hidden credits](#the-windows-team-hid-its-credits-in-the-about-dialog) | [People in the code](#people-in-the-code) | [DOS and the kernel](#a-trip-through-the-dos-extender) |
+| [Calculator and Notepad](#two-experiments-on-the-rebuilt-desktop) | [Microsoft Lunch 3.0](#microsoft-lunch-30) | [The Box of Doom](#the-box-of-doom-and-other-serious-business) |
+| [Game shortcuts](#two-hidden-game-controls) | [WinHelp stories](#winhelp-in-the-developers-own-words) | [Application quirks](#what-the-applications-were-thinking) |
+| [Sundae calculator](#the-tutorial-has-a-sundae-calculator) | [In the build room](#in-the-build-room) | [Further documentation](#further-documentation) |
 
 ## The Windows team hid its credits in the About dialog
 
